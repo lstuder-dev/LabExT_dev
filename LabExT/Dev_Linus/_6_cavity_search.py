@@ -24,7 +24,9 @@ def csv_to_arrays(file_name):
     return left_coords, right_coords, powers
 
 def plot_data(file_name):
-    left_coords, right_coords, powers = csv_to_arrays(file_name)
+    left_coords, right_coords, powers1 = csv_to_arrays(file_name)
+
+    powers = [10**(entry/10) for entry in powers1]
 
     fig = plt.figure(figsize=(15, 8))
 
@@ -54,6 +56,6 @@ def plot_data(file_name):
 
     plt.show()
 
-file_name = '261125_133152_coordinate search_1580_200um_detailed_ID117'
+file_name = '261125_093348_coordinate search_1550_ID55'
 
 plot_data(file_name)
