@@ -623,7 +623,7 @@ def coordinate_search_dual(measure_fn, start_coordinates, radius, step_size, met
 def run_all_methods(Zfunction, X, Y, Z, side_label, n_bo_seeds=5):
     """Run every method once (Bayesian n_bo_seeds times) against one surface.
     Returns a list of result dicts, one row per method/seed."""
-    start = [5.0,5.0]
+    start = [6.0,6.0]
     radius = 4.0
     bounds = [(0.0, 10.0), (0.0, 10.0)]
 
@@ -635,6 +635,8 @@ def run_all_methods(Zfunction, X, Y, Z, side_label, n_bo_seeds=5):
             "seed": None, "best_x": coords[0], "best_y": coords[1],
             "best_power": power, "n_samples": info["n_samples"],
         })
+        print('working on it')
+    
 
     for method in ["measured", "gaussian", "quadratic"]:
             coords, power, info = coordinate_search_dual(Zfunction, start, radius, step_size=0.5, method=method, bounds=bounds)
@@ -644,6 +646,7 @@ def run_all_methods(Zfunction, X, Y, Z, side_label, n_bo_seeds=5):
                 "best_power": power, "n_samples": info["n_samples"],
             })
 
+
     coords, power, info = bisection(Zfunction, start, radius)
     rows.append({
                 "side": side_label, "method": "bisection",
@@ -651,12 +654,14 @@ def run_all_methods(Zfunction, X, Y, Z, side_label, n_bo_seeds=5):
                 "best_power": power, "n_samples": info["n_samples"],
             })
 
+
     coords, power, info = golden_section(Zfunction, start, radius)
     rows.append({
                 "side": side_label, "method": "golden_section",
                 "seed": None, "best_x": coords[0], "best_y": coords[1],
                 "best_power": power, "n_samples": info["n_samples"],
             })
+   
 
     coords, power, info = fixed_gradient_ascent(Zfunction, start, radius)
     rows.append({
@@ -664,7 +669,8 @@ def run_all_methods(Zfunction, X, Y, Z, side_label, n_bo_seeds=5):
                 "seed": None, "best_x": coords[0], "best_y": coords[1],
                 "best_power": power, "n_samples": info["n_samples"],
             })
-    
+
+
     coords, power, info = grid_search(Zfunction, start)
     rows.append({
                 "side": side_label, "method": "grid_search",
@@ -672,13 +678,15 @@ def run_all_methods(Zfunction, X, Y, Z, side_label, n_bo_seeds=5):
                 "best_power": power, "n_samples": info["n_samples"],
             })
 
-    for seed in range(n_bo_seeds):
-        coords, power, info = bayesian_search(Zfunction, start, radius, n_iter=30, seed=seed)
-        rows.append({
-            "side": side_label, "method": "bayesian",
-            "seed": seed, "best_x": coords[0], "best_y": coords[1],
-            "best_power": power, "n_samples": info["n_samples"],
-        })
+    print('working on it')
+    
+    #for seed in range(n_bo_seeds):
+    #    coords, power, info = bayesian_search(Zfunction, start, radius, n_iter=30, seed=seed)
+    #    rows.append({
+    #        "side": side_label, "method": "bayesian",
+    #        "seed": seed, "best_x": coords[0], "best_y": coords[1],
+    #        "best_power": power, "n_samples": info["n_samples"],
+    #    })
 
     return rows
 
@@ -717,6 +725,6 @@ def run_batch(folder, id_strings, output_csv):
 
 if __name__ == "__main__":
     folder = Path(__file__).resolve().parent
-    run_batch(folder, id_strings=["ID1","ID3","ID5","ID7"], output_csv=folder / "_3_algorithm_comparison_results.csv")
+    run_batch(folder, id_strings=["measurement_ID1","measurement_ID3","measurement_ID5","measurement_ID7"], output_csv=folder / "_3_algorithm_comparison_results.csv")
 
 

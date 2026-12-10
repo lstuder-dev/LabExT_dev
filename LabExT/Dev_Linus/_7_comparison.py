@@ -34,9 +34,9 @@ def plot_data(file_name):
 
 
 # ---- parameters (all lengths in micrometres) ----
-file_name = '261125_103048_coordinate search_1550_200um_detailed_ID55'
+file_name = '261126_104833_coordinate search_1550_200um_detailed_ID56'
 wavelength = 1.55          # 1550 nm
-slit_width = 15.0          # 15 um
+slit_width = 17.0          # 15 um
 n_eff = 2.65                #n_eff for the waveguide mode
 m = 1                       #order of the mode
 Lambda = 0.610              #grating constant
