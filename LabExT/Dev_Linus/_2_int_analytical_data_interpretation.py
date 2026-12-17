@@ -71,7 +71,7 @@ def y_slice(X, Y, Z, row_idx):
 
 def find_min_r_squared(X, Y, Z, center_idx, rad, slice_along):
     N = X.shape[0]
-    indices = range(N) if rad == 0 else range(max(center_idx - rad, 0), min(center_idx + rad + 1, N))
+    indices = range(15,N-15) if rad == 0 else range(max(center_idx - rad, 0), min(center_idx + rad + 1, N))
 
     min_r, min_idx, n_failed = 1.0, None, 0
     for idx in indices:
@@ -115,6 +115,8 @@ def plot_slice_with_fit(coord_values, z_values, title="Slice"):
     plt.show()
 
 def r_squared_grid(XL, YL, ZL, XR, YR, ZR, radius):
+    r2=[]
+
     for label, X, Y, Z in [('left', XL, YL, ZL), ('right', XR, YR, ZR)]:
         i_max, j_max = np.unravel_index(np.argmax(Z), Z.shape)
 
@@ -128,6 +130,9 @@ def r_squared_grid(XL, YL, ZL, XR, YR, ZR, radius):
         min_r_x, idx_x, fail_x = find_min_r_squared(X, Y, Z, i_max, radius, slice_along='x')
         min_r_y, idx_y, fail_y = find_min_r_squared(X, Y, Z, j_max, radius, slice_along='y')
 
+        r2.append(min_r_x)
+        r2.append(min_r_y)
+        
         print(f"[{label}] min R²: x-dir={min_r_x} (col {idx_x}, {fail_x} failed), "
               f"y-dir={min_r_y} (row {idx_y}, {fail_y} failed)")
 
@@ -139,6 +144,8 @@ def r_squared_grid(XL, YL, ZL, XR, YR, ZR, radius):
             coords, z = y_slice(X, Y, Z, idx_y)
             plot_slice_with_fit(coords, z, title=f"{label.title()} stage, worst y-slice (row {idx_y})")     
 
+    print(f'{sum(r2) / float(len(r2))}')
+    
 
 file_name = '260928_measurement_ID1_1580_1.0_41_0.25'
 

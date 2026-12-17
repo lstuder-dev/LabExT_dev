@@ -34,7 +34,7 @@ def plot_data(file_name):
 
 
 # ---- parameters (all lengths in micrometres) ----
-file_name = '261126_104833_coordinate search_1550_200um_detailed_ID56'
+file_name = '261126_102538_coordinate search_1550_30um_ID56'
 wavelength = 1.55          # 1550 nm
 slit_width = 17.0          # 15 um
 n_eff = 2.65                #n_eff for the waveguide mode
@@ -46,7 +46,7 @@ clad_theta_deg  = np.arcsin(((n_eff-(m*wavelength)/Lambda)/n_clad)) # angle of t
 print(f'Cladding coupling angle is: {np.degrees(clad_theta_deg)} degrees.')
 theta_deg = np.degrees(np.arcsin((n_clad/n_air)*np.sin(clad_theta_deg)))
 print(f'Ideal coupling angle is: {theta_deg} degrees.')
-distance  = 200  # where we look behind the slit
+distance  = 30  # where we look behind the slit
 
 # ---- grating coupler: the emitted light gets weaker along x ----
 # Light in the waveguide travels towards +x and enters the grating at x = -w/2.
